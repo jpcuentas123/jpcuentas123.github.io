@@ -42,8 +42,8 @@ const DATA = {
           'React.js',
           'Next.js',
           'HTML5 y CSS3',
-          'Lexical',
           'Sistemas UI/UX',
+          'AI Native Interfaces',
         ],
       },
       {
@@ -51,18 +51,17 @@ const DATA = {
         items: [
           'Node.js',
           'PostgreSQL',
-          'Supabase',
-          'Cloudflare Workers / Pages',
           'Vercel',
           'AWS',
-          'Firebase',
+          'Cloudflare',
           'Express',
+          'LLms',
+          'Agentes de IA',
         ],
       },
       {
         title: 'IA y Arquitectura',
         items: [
-          '@google/genai SDK',
           'Flujos con LLMs',
           'Ontología y grafos',
           'Sistemas adaptativos (FSRS)',
@@ -235,8 +234,8 @@ const DATA = {
           'React.js',
           'Next.js',
           'HTML5 & CSS3',
-          'Lexical',
           'UI/UX Systems',
+          'AI Native Interfaces',
         ],
       },
       {
@@ -244,18 +243,17 @@ const DATA = {
         items: [
           'Node.js',
           'PostgreSQL',
-          'Supabase',
-          'Cloudflare Workers / Pages',
           'Vercel',
           'AWS',
-          'Firebase',
+          'Cloudflare',
           'Express',
+          'LLMs',
+          'AI Agents',
         ],
       },
       {
         title: 'AI & Architecture',
         items: [
-          '@google/genai SDK',
           'LLM Workflows',
           'Ontology & Graph UI',
           'Adaptive Learning (FSRS)',
