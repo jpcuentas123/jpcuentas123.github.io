@@ -28,10 +28,42 @@ export interface IExperiencesAndProjects {
 const experiencesData: IExperiencesAndProjects = {
   experiences: [
     {
+      title: 'CEO',
+      company: 'Tokui',
+      initial_date: '2025',
+      end_date: 'current',
+      description: {
+        en: 'Lead the definition, design, and development of a platform to make study something more efficient',
+        es: 'Liderar la definición, diseño y desarrollo de HS una plataforma para hacer del estudio algo mucho mas eficiente',
+      },
+      responsibilities: [],
+      technologies: [
+        {
+          title: 'React',
+        },
+        {
+          title: 'Redux',
+        },
+        {
+          title: 'Node.JS',
+        },
+        {
+          title: 'PostgreSQl',
+        },
+        {
+          title: 'Figma',
+        },
+        {
+          title: 'Slite',
+        },
+      ],
+      link: '',
+    },
+    {
       title: 'Full Stack Developer',
       company: 'Instaleap',
       initial_date: '2022',
-      end_date: '2023',
+      end_date: '2024',
       description: {
         en: 'I worked as a full stack developer at <b>Instaleap</b>, defining and developing new features for the admin of the e-commerce app.',
         es: 'Yo trabajé como full stack developer en <b>Instaleap</b>, definiendo y desarrollando nuevas features para el admin del e-commerce app.',
@@ -293,38 +325,6 @@ const experiencesData: IExperiencesAndProjects = {
     },
   ],
   projects: [
-    {
-      title: 'CEO',
-      company: 'HS',
-      initial_date: '2023',
-      end_date: 'current',
-      description: {
-        en: 'Lead the definition, design, and development of a platform to make study something more efficient',
-        es: 'Liderar la definición, diseño y desarrollo de HS una plataforma para hacer del estudio algo mucho mas eficiente',
-      },
-      responsibilities: [],
-      technologies: [
-        {
-          title: 'React',
-        },
-        {
-          title: 'Redux',
-        },
-        {
-          title: 'Node.JS',
-        },
-        {
-          title: 'PostgreSQl',
-        },
-        {
-          title: 'Figma',
-        },
-        {
-          title: 'Slite',
-        },
-      ],
-      link: '',
-    },
     {
       title: 'Full Stack Developer',
       company: 'KPMT | Krones',
