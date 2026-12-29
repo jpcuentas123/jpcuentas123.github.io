@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Jorge Pérez Cuentas — Senior Full-Stack Software Engineer, Founder & AI-Native Systems Builder">
-  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="./favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -52,8 +52,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fondo fijo compatible con móviles (sin saltos en iOS Safari).
-       Cambia './background.jpg' por la ruta exacta de tu foto del muelle si tiene otro nombre. */
+    /* Fondo fijo compatible con móviles (sin saltos en iOS Safari). */
     body::before {
       content: "";
       position: fixed;
@@ -72,6 +71,16 @@
 
     a {
       color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #2f7f97;
+      outline-offset: 3px;
+    }
+
+    .site-footer a:focus-visible {
+      outline-color: #b8e8f6;
     }
 
     /* ========== HEADER ========== */
@@ -124,7 +133,7 @@
     .nav a:focus-visible {
       color: var(--accent-dark);
       border-bottom-color: var(--accent-dark);
-      outline: none;
+      outline-offset: 3px;
     }
 
     .lang-toggle {
@@ -146,7 +155,7 @@
     .lang-toggle:focus-visible {
       background: #ffffff;
       border-color: var(--accent-dark);
-      outline: none;
+      outline-offset: 3px;
     }
 
     /* ========== LAYOUT BASE ========== */
@@ -653,8 +662,23 @@
       }
 
       .nav {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: flex-start;
         gap: 0.85rem;
         font-size: 0.74rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body::before {
+        background-image:
+          linear-gradient(180deg,
+            rgba(251, 236, 230, 0.60) 0%,
+            rgba(235, 245, 248, 0.65) 45%,
+            rgba(208, 229, 236, 0.75) 100%),
+          url('./background-mobile.jpg');
       }
     }
   </style>
@@ -663,7 +687,7 @@
 <body>
   <header class="site-header">
     <a href="#about" class="logo" aria-label="Jorge Pérez Cuentas">JPC</a>
-    <nav class="nav" aria-label="Page sections">
+    <nav class="nav" aria-label="Page sections" data-i18n-aria="navAria">
       <a href="#about" data-i18n="navAbout">Acerca de</a>
       <a href="#experiences" data-i18n="navExperiences">Experiencias</a>
       <a href="./cv/Jorge_Perez_Cuentas_Full_Stack_Developer.pdf" target="_blank" rel="noopener noreferrer"
@@ -703,11 +727,11 @@
       <div class="container">
         <h2 class="section-heading" data-i18n="expSectionTitle">Experiencias y proyectos</h2>
 
-        <div class="tabs" role="tablist" aria-label="Portfolio sections">
-          <button id="tab-experiences" class="tab-btn is-active" type="button" role="tab" aria-selected="true"
+        <div class="tabs" role="tablist" aria-label="Portfolio sections" data-i18n-aria="tabListAria">
+          <button id="tab-experiences" class="tab-btn is-active" type="button" role="tab" aria-selected="true" tabindex="0"
             aria-controls="panel-experiences" data-i18n="tabExperiences">Experiencias</button>
           <span class="tab-sep" aria-hidden="true">|</span>
-          <button id="tab-projects" class="tab-btn" type="button" role="tab" aria-selected="false"
+          <button id="tab-projects" class="tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1"
             aria-controls="panel-projects" data-i18n="tabProjects">Proyectos</button>
         </div>
 
@@ -750,7 +774,7 @@
     </div>
   </footer>
 
-  <script src="./script.js"></script>
+  <script type="module" src="./script.js"></script>
 </body>
 
 </html>

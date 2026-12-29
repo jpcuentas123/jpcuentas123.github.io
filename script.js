@@ -3,9 +3,11 @@ const DATA = {
     navAbout: 'Acerca de',
     navExperiences: 'Experiencias',
     navCv: 'Descargar CV',
+    navAria: 'Secciones de la página',
+    tabListAria: 'Secciones del portafolio',
     eyebrow: '0 → 1 · Sistemas IA · Ingeniería de Producto',
     heroSubtitle:
-      'Forwarded deployed Engineer, fundador y constructor multidisciplinario de soluciones precisas, creativas y nativas en IA.',
+      'Senior Forwarded deployed Engineer, fundador y constructor multidisciplinario de soluciones precisas, creativas y nativas en IA.',
     aboutP1:
       'Más de 7 años de experiencia liderando de extremo a extremo productos web de alto impacto: desde plataformas e-commerce y software de mantenimiento industrial hasta SaaS e interfaces adaptativas impulsadas por LLMs.',
     aboutP2:
@@ -90,6 +92,10 @@ const DATA = {
         responsibilities: [
           'Crear nuevas funcionalidades y mantener el Admin del E-commerce.',
           'Definir nuevas features y crear nuevas tasks.',
+          'Contribuí en la definición y desarrollo de nuevas features y mejoras UX/UI, reduciendo tickets de soporte y solicitudes de acciones que antes requerían el panel administrativo.',
+          'Definí y desarrollé un módulo con retos de escalabilidad y rendimiento.',
+          'Jugué un rol clave definiendo una solución clara y escalable para el sistema de picking, sentando bases competitivas para la compañía.',
+          'Usé React.js, Redux, Redux Toolkit, Jest, Testing-library, Node.js, AWS, Antd y Jira.',
         ],
         tools: [
           'HTML',
@@ -111,6 +117,7 @@ const DATA = {
         responsibilities: [
           'Definir, desarrollar y mantener aplicaciones web.',
           'Mentoría, liderazgo de developers y decisiones técnicas.',
+          'Usé React.js, Redux, Next.js, Redux Toolkit, Jest, Testing-library, Firebase, Node.js, GraphQL, Material UI y Pivotal Tracker.',
         ],
         tools: [
           'HTML',
@@ -195,9 +202,11 @@ const DATA = {
     navAbout: 'About',
     navExperiences: 'Experiences',
     navCv: 'Download CV',
+    navAria: 'Page sections',
+    tabListAria: 'Portfolio sections',
     eyebrow: '0 → 1 · AI Systems · Product Engineering',
     heroSubtitle:
-      'Senior Forwarded deployed Engineer, founder, and multidisciplinary builder crafting precise, creative, AI-native solutions.',
+      'Senior Forwarded deployed Engineer Engineer, founder, and multidisciplinary builder crafting precise, creative, AI-native solutions.',
     aboutP1:
       '7+ years of experience leading high-impact web products end to end—from e-commerce platforms and industrial maintenance software to SaaS and adaptive LLM-powered interfaces.',
     aboutP2:
@@ -265,7 +274,7 @@ const DATA = {
       {
         role: 'CEO',
         company: 'Tokui',
-        url: null,
+        url: 'https://tokuiapp.com/',
         date: '2025 – Present',
         summary:
           'Lead the definition, design, and development of a platform to make study something more efficient.',
@@ -282,6 +291,10 @@ const DATA = {
         responsibilities: [
           'Create new features and maintain E-commerce Admin Application.',
           'Define new features and create new tasks.',
+          'Contributed to defining and developing new features and UX/UI improvements, reducing support tickets and requests for actions that previously required the admin panel.',
+          'Defined and developed a module with scalability and performance challenges.',
+          'Played a key role in defining a clear, scalable solution for the company picking-system challenge, establishing a competitive foundation.',
+          'Used React.js, Redux, Redux Toolkit, Jest, Testing-library, Node.js, AWS, Antd, and Jira.',
         ],
         tools: [
           'HTML',
@@ -303,6 +316,7 @@ const DATA = {
         responsibilities: [
           'Define, develop, and maintain web applications.',
           'Mentoring, leading developers, and making technical decisions.',
+          'Used React.js, Redux, Next.js, Redux Toolkit, Jest, Testing-library, Firebase, Node.js, GraphQL, Material UI, and Pivotal Tracker.',
         ],
         tools: [
           'HTML',
@@ -401,10 +415,20 @@ function render(lang) {
   document.documentElement.lang = lang
   document.getElementById('lang-toggle').textContent =
     lang === 'es' ? 'EN' : 'ES'
+  document
+    .getElementById('lang-toggle')
+    .setAttribute(
+      'aria-label',
+      lang === 'es' ? 'Switch to English' : 'Cambiar a español'
+    )
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n
     if (t[key]) el.textContent = t[key]
+  })
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.dataset.i18nAria
+    if (t[key]) el.setAttribute('aria-label', t[key])
   })
 
   document.getElementById('pillars-list').innerHTML = t.pillars
@@ -519,17 +543,36 @@ const tabProj = document.getElementById('tab-projects')
 const panelExp = document.getElementById('panel-experiences')
 const panelProj = document.getElementById('panel-projects')
 
-function activateTab(active) {
+function activateTab(active, moveFocus = false) {
   const isExp = active === 'exp'
   tabExp.classList.toggle('is-active', isExp)
   tabExp.setAttribute('aria-selected', String(isExp))
   tabProj.classList.toggle('is-active', !isExp)
   tabProj.setAttribute('aria-selected', String(!isExp))
+  tabExp.tabIndex = isExp ? 0 : -1
+  tabProj.tabIndex = isExp ? -1 : 0
   panelExp.hidden = !isExp
   panelProj.hidden = isExp
+  if (moveFocus) (isExp ? tabExp : tabProj).focus()
 }
 
 tabExp.addEventListener('click', () => activateTab('exp'))
 tabProj.addEventListener('click', () => activateTab('proj'))
+
+function handleTabKeydown(event) {
+  const key = event.key
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return
+  event.preventDefault()
+  if (key === 'Home') activateTab('exp', true)
+  else if (key === 'End') activateTab('proj', true)
+  else
+    activateTab(
+      tabExp.getAttribute('aria-selected') === 'true' ? 'proj' : 'exp',
+      true
+    )
+}
+
+tabExp.addEventListener('keydown', handleTabKeydown)
+tabProj.addEventListener('keydown', handleTabKeydown)
 
 render(currentLang)
