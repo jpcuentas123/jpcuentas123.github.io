@@ -25,9 +25,9 @@
   "scripts": {
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "start": "vite",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
+    "build": "vite build",
+    "test": "vite test",
+    "eject": "vite eject",
     "i18n:scan": "i18next 'src/**/*.{js,ts,tsx}'",
     "i18n:check": "./bin/check_trans.sh"
   },

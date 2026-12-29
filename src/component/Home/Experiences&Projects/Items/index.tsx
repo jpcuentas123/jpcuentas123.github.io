@@ -1,4 +1,3 @@
-import parse from 'html-react-parser'
 import i18next from 'i18next'
 import ExperienceItemsWrapper from './styles'
 import { IExperience, IProject } from '../../../../data/ProjectAndExperiences'
@@ -40,7 +39,11 @@ const ExperienceContent: FC<Props> = ({ item, section }) => {
             </p>
           </div>
           <div className="Experiences-content-description">
-            <p>{parse(item.description[i18next.language.split('-')[0]])}</p>
+            <p
+              dangerouslySetInnerHTML={{
+                __html: item.description[i18next.language.split('-')[0]],
+              }}
+            />
           </div>
         </div>
         <Responsibilities responsibilities={item.responsibilities} />
