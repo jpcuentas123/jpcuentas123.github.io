@@ -1,5 +1,4 @@
 import i18next from 'i18next'
-import ExperienceItemsWrapper from './styles'
 import { IExperience, IProject } from '../../../../data/ProjectAndExperiences'
 import { FC } from 'react'
 import Responsibilities from './responsibilities'
@@ -18,13 +17,13 @@ const CompanyName = ({ name }: { name: string }) => (
 
 const ExperienceContent: FC<Props> = ({ item, section }) => {
   return (
-    <ExperienceItemsWrapper className="Home-experiences-item">
+    <div className="Home-experiences-item grid w-full grid-cols-[30%_70%] px-5 min-[600px]:w-[70vw] min-[600px]:px-0 min-[800px]:w-[60vw] min-[1200px]:w-[50vw]">
       <div className="Home-experiences-contentTitle" translate="no">
         <h3>{item.title}</h3>
       </div>
       <div className="Home-experiences-content">
         <div>
-          <div className="company-name">
+          <div className="company-name [&_a]:flex [&_a]:w-fit [&_a]:items-center [&_a]:gap-1 [&_a]:text-[#1c1c1c] [&_a]:transition-all [&_a]:duration-400 [&_a:hover]:text-[#5f5f5f] [&_h4]:text-lg">
             {item.link ? (
               <a href={item.link} title="" target="__blanck">
                 <CompanyName name={item.company} /> <MdOpenInNew />
@@ -56,10 +55,10 @@ const ExperienceContent: FC<Props> = ({ item, section }) => {
                 </p>
               </div>
             </div>
-            <div className="Experiences-content-tools">
+            <div className="Experiences-content-tools flex flex-wrap gap-[10px]">
               {item.technologies.map(({ title }) => (
                 <span
-                  className="Experiences-content-tools-technology"
+                  className="Experiences-content-tools-technology cursor-pointer select-none rounded-[5px] bg-[linear-gradient(0.2turn,#455a64,#455a64b8)] px-2 py-[2px] text-white transition-all duration-400 hover:bg-[linear-gradient(0.2turn,#455a64,#455a64b8_50%)]"
                   style={{ textAlign: 'left' }}
                   key={title}
                 >
@@ -70,7 +69,7 @@ const ExperienceContent: FC<Props> = ({ item, section }) => {
           </>
         )}
       </div>
-    </ExperienceItemsWrapper>
+    </div>
   )
 }
 

@@ -1,5 +1,4 @@
 import { t } from 'i18next'
-import { HeaderWrapper, MenuItem } from './styles'
 import { CV_PDF_PATH } from '../../../constants'
 
 function HeaderMenu() {
@@ -12,12 +11,13 @@ function HeaderMenu() {
   // const downloadCV = () => {}
 
   return (
-    <HeaderWrapper>
+    <aside className="flex justify-between gap-[10px] bg-[hsla(0,0%,94%,0.98)]!">
       <div>
         <p id="Header-logo">JPC</p>
       </div>
-      <nav aria-label="Page sections links" role="menu">
-        <MenuItem
+      <nav aria-label="Page sections links" role="menu" className="flex items-center justify-start gap-5 pr-5 text-sm font-semibold text-[#455a64]">
+        <a
+          className="border-b border-transparent text-[#455a64] no-underline uppercase transition-all duration-300 visited:text-inherit hover:border-black hover:text-black"
           href="#about"
           title="About"
           aria-label="Go to About section"
@@ -25,8 +25,9 @@ function HeaderMenu() {
           role="menuitem"
         >
           {t('About')}
-        </MenuItem>
-        <MenuItem
+        </a>
+        <a
+          className="border-b border-transparent text-[#455a64] no-underline uppercase transition-all duration-300 visited:text-inherit hover:border-black hover:text-black"
           href="#experiences"
           title="Experiences"
           aria-label="Go to Experiences section"
@@ -34,8 +35,9 @@ function HeaderMenu() {
           role="menuitem"
         >
           {t('Experiences')}
-        </MenuItem>
-        <MenuItem
+        </a>
+        <a
+          className="border-b border-transparent text-[#455a64] no-underline uppercase transition-all duration-300 visited:text-inherit hover:border-black hover:text-black"
           href={CV_PDF_PATH}
           title="Download CV"
           aria-label="Download CV"
@@ -44,7 +46,7 @@ function HeaderMenu() {
           role="menuitem"
         >
           {t('Download CV')}
-        </MenuItem>
+        </a>
         {/* <Button
           startIcon={<ArrowCircleDownIcon />}
           color="primary"
@@ -53,7 +55,7 @@ function HeaderMenu() {
           {t('Download cv')}
         </Button> */}
       </nav>
-    </HeaderWrapper>
+    </aside>
   )
 }
 

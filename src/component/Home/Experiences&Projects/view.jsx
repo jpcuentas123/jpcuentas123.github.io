@@ -1,6 +1,5 @@
 import ExperienceContent from './Items'
 import ExperiencesHeader from './header'
-import ExperiencesWrapper from './styles'
 import ProjectAndExperiences from '../../../data/ProjectAndExperiences'
 
 const ExperiencesView = ({
@@ -10,14 +9,14 @@ const ExperiencesView = ({
   sectionId,
   t,
 }) => (
-  <ExperiencesWrapper className="Home-experiences Home-row" id={sectionId}>
+  <section className="Home-experiences Home-row" id={sectionId}>
     <article className="Home-content Experiences-section">
       <header className="Home-experiences-header">
         <div>
           <h2>{t('Experiences and Projects')}</h2>
         </div>
       </header>
-      <section className="Experiences-content">
+      <section className="Experiences-content flex flex-col items-start justify-center gap-[5vh]">
         <ExperiencesHeader
           t={t}
           experiencesClickHandler={experiencesClickHandler}
@@ -36,7 +35,7 @@ const ExperiencesView = ({
     </article>
 
     <div className="Home-divider"></div>
-  </ExperiencesWrapper>
+  </section>
 )
 
 export default ExperiencesView

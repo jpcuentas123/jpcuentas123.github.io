@@ -1,14 +1,8 @@
 import React from 'react'
 import { Row, Col } from 'antd'
-import styled from 'styled-components'
 
 class BlogPreview extends React.Component {
   render() {
-    const ComingSoonTitle = styled.h1`
-      font-size: 48px;
-      margin: auto;
-      color: #707070;
-    `
     return (
       <Row
         type="flex"
@@ -25,7 +19,7 @@ class BlogPreview extends React.Component {
         </Col>
 
         <Col span={24} style={{ textAlign: 'center' }}>
-          <ComingSoonTitle>Coming Soon</ComingSoonTitle>
+          <h1 className="m-auto text-5xl text-[#707070]">Coming Soon</h1>
           {/* <Row type="flex" justify="center" align="middle">
                         <Col md={18}>
                             <Row type="flex" justify="space-around" align="middle">

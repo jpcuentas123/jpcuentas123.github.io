@@ -1,11 +1,9 @@
-import ExperiencesHeaderWrapper from './styles'
-
 const ExperiencesHeader = ({
   experiencesClickHandler,
   experiencesOnPressHandler,
   t,
 }) => (
-  <ExperiencesHeaderWrapper>
+  <header className="mt-[7vh] flex w-full items-center justify-center gap-[50px]">
     <div data-status="selected">
       <small
         aria-label="Experiences"
@@ -33,7 +31,7 @@ const ExperiencesHeader = ({
         {t('Projects')}
       </small>
     </div>
-  </ExperiencesHeaderWrapper>
+  </header>
 )
 
 export default ExperiencesHeader

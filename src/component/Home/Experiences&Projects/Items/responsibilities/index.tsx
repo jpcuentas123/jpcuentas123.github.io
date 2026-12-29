@@ -1,6 +1,5 @@
 import React, { FC } from 'react'
 import { IExperience } from '../../../../../data/ProjectAndExperiences'
-import ResponsibilitiesWrapper from './styles'
 import i18next, { t } from 'i18next'
 
 type Props = {
@@ -9,10 +8,10 @@ type Props = {
 
 const Responsibilities: FC<Props> = ({ responsibilities }) => {
   return (
-    <ResponsibilitiesWrapper>
+    <div className="[&_li]:my-[5px] [&_li:first-child]:mt-0 [&_ul]:list-inside [&_ul]:pl-[10px]">
       <div>
         <div>
-          <p className="Responsibilities-title">{t('Responsibilities')}</p>
+          <p className="Responsibilities-title underline">{t('Responsibilities')}</p>
         </div>
       </div>
       <div>
@@ -27,7 +26,7 @@ const Responsibilities: FC<Props> = ({ responsibilities }) => {
           ))}
         </ul>
       </div>
-    </ResponsibilitiesWrapper>
+    </div>
   )
 }
 
