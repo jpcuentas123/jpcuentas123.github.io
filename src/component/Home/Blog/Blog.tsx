@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react';
-import { Row, Col } from 'antd';
+import React, { useEffect } from 'react'
+import { Row, Col } from 'antd'
 // @ts-ignore
-import background from '../assets/img/BackgroundBlog.jpg';
+import background from '../assets/img/BackgroundBlog.jpg'
 // @ts-ignore
-import Blogimg1 from '../assets/img/blog_1.png';
-import './../dist/css/blog.min.css';
+import Blogimg1 from '../assets/img/blog_1.png'
+import '../dist/css/blog.min.css'
 
 const Blog = () => {
   const blogsData = [
@@ -24,11 +24,11 @@ const Blog = () => {
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec gravida ante magna, dignissim fermentum lectus lobortis cursus.Vestibulum et elit vel lectus interdum varius.Etiam maximus odio erat, eget molestie ex consequat vitae.Aliquam vehicula placerat erat at maximus.Morbi at aliquam ex, quis elementum nulla. Maecenas rutrum odio mauris, in tempus nibh hendrerit eu.Aenean in sodales mauris, vitae elementum eros. Curabitur convallis massa vel ipsum faucibus ultrices.Duis laoreet lectus felis, sit amet lobortis sem facilisis eu. Etiam egestas placerat urna eu laoreet.Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.Maecenas in tincidunt felis, sit amet dictum nulla.Etiam volutpat urna efficitur tincidunt pharetra.',
       link: '',
     },
-  ];
+  ]
   useEffect(() => {
     // @ts-ignore
-    document.querySelector('body').style.backgroundImage = `url(${background})`;
-  }, []);
+    document.querySelector('body').style.backgroundImage = `url(${background})`
+  }, [])
 
   return (
     <Row align="top" justify="center" className="Home-blogPreview Home-row">
@@ -73,7 +73,7 @@ const Blog = () => {
         </Row>
       </Col>
     </Row>
-  );
-};
+  )
+}
 
-export default Blog;
+export default Blog
