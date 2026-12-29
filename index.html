@@ -1,52 +1,756 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C14G6TVHZ9"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Jorge Pérez Cuentas — Senior Full-Stack Software Engineer, Founder & AI-Native Systems Builder">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <title>Jorge Pérez Cuentas</title>
 
-    gtag('config', 'G-C14G6TVHZ9');
-  </script>
-  <meta charset="utf-8" />
-  <!-- <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" /> -->
-  <meta name="description" content="Jorge Pérez Cuentas Portfolio">
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-  <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+  <style>
+    :root {
+      --bg-base: #eef3f5;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-card: rgba(255, 255, 255, 0.78);
+      --header-bg: rgba(247, 249, 250, 0.90);
+      --footer-bg: rgba(45, 58, 66, 0.93);
+      --text: #1c1c1c;
+      --text-secondary: #37474f;
+      --text-muted: #546e7a;
+      --accent: #455a64;
+      --accent-dark: #263238;
+      --badge-bg: #4f636e;
+      --border: rgba(69, 90, 100, 0.16);
+      --border-strong: rgba(69, 90, 100, 0.30);
+      --max-w: 980px;
+      --radius: 10px;
+    }
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-  <title>JP Portfolio</title>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-base);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fondo fijo compatible con móviles (sin saltos en iOS Safari).
+       Cambia './background.jpg' por la ruta exacta de tu foto del muelle si tiene otro nombre. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(180deg,
+          rgba(251, 236, 230, 0.60) 0%,
+          rgba(235, 245, 248, 0.65) 45%,
+          rgba(208, 229, 236, 0.75) 100%),
+        url('./background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ========== HEADER ========== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 68px;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--accent-dark);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.9rem, 2.5vw, 1.75rem);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav a {
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--accent-dark);
+      border-bottom-color: var(--accent-dark);
+      outline: none;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-toggle:hover,
+    .lang-toggle:focus-visible {
+      background: #ffffff;
+      border-color: var(--accent-dark);
+      outline: none;
+    }
+
+    /* ========== LAYOUT BASE ========== */
+    main {
+      background: var(--surface);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .section {
+      padding: clamp(4rem, 10vh, 6.5rem) clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .divider {
+      height: 1px;
+      width: min(360px, 65%);
+      margin: 0 auto;
+      background: var(--border-strong);
+    }
+
+    /* ========== ABOUT / HERO ========== */
+    .about-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(69, 90, 100, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      margin: 0 0 0.75rem;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--accent-dark);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1.75rem;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .about-copy {
+      margin: 0 0 1.1rem;
+      max-width: 68ch;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 7px;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border: 1px solid var(--accent-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.75rem;
+    }
+
+    .pillar {
+      padding: 1.15rem 1.25rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .pillar h3 {
+      margin: 0 0 0.4rem;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .skill-group ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      list-style: disc;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .skill-group li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* ========== EXPERIENCES & PROJECTS ========== */
+    .section-heading {
+      margin: 0;
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2.75rem 0 3.5rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0.25rem 0;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--accent-dark);
+    }
+
+    .tab-btn.is-active {
+      font-weight: 600;
+      color: var(--text);
+      border-bottom-color: var(--text);
+      cursor: default;
+    }
+
+    .tab-sep {
+      color: var(--border-strong);
+      font-size: 1rem;
+      user-select: none;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    /* Experience Timeline */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+      gap: clamp(1.25rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .exp-role-col {
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .exp-role {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .exp-company {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(28, 28, 28, 0.35);
+      padding-bottom: 1px;
+    }
+
+    a.exp-company:hover {
+      border-bottom-color: var(--text);
+    }
+
+    .exp-date {
+      margin: 0.45rem 0 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exp-summary {
+      margin: 0 0 1rem;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .exp-subhead {
+      margin: 1.15rem 0 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style: disc;
+      color: var(--text);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 0.4rem;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.62rem;
+      font-size: 0.77rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #ffffff;
+      background: var(--badge-bg);
+      border-radius: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.65rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .project-status {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(69, 90, 100, 0.10);
+      color: var(--accent-dark);
+    }
+
+    .project-title {
+      margin: 0 0 0.65rem;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .project-desc {
+      margin: 0 0 1.25rem;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 1.15rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      align-self: flex-start;
+      padding-bottom: 1px;
+    }
+
+    .project-link:hover {
+      border-bottom-color: var(--accent-dark);
+    }
+
+    /* ========== FOOTER ========== */
+    .site-footer {
+      background: var(--footer-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f5f7f8;
+      padding: clamp(3rem, 7vh, 4.5rem) clamp(1.25rem, 5vw, 4rem) 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(180px, 260px)) 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .footer-title {
+      margin: 0 0 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+
+    .footer-rule {
+      width: 72px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.28);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-list a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      transition: color 0.18s ease;
+    }
+
+    .footer-list a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      justify-self: end;
+      text-align: right;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 820px) {
+
+      .pillars,
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-row {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+
+      .exp-role-col {
+        max-width: 280px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-note {
+        justify-self: start;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        height: auto;
+        padding: 0.85rem 1.1rem;
+        flex-wrap: wrap;
+      }
+
+      .nav {
+        gap: 0.85rem;
+        font-size: 0.74rem;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <noscript>You need to enable JavaScript to run this app.</noscript>
-  <div id="root"></div>
-  <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <header class="site-header">
+    <a href="#about" class="logo" aria-label="Jorge Pérez Cuentas">JPC</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#about" data-i18n="navAbout">Acerca de</a>
+      <a href="#experiences" data-i18n="navExperiences">Experiencias</a>
+      <a href="./cv/Jorge_Perez_Cuentas_Full_Stack_Developer.pdf" target="_blank" rel="noopener noreferrer"
+        data-i18n="navCv">Descargar CV</a>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
+    </nav>
+  </header>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <main>
+    <!-- ABOUT / HERO -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-inner">
+          <span class="eyebrow" data-i18n="eyebrow">0 → 1 · Sistemas IA · Arquitectura Web</span>
+          <h1 class="hero-title" lang="es-CO">Jorge Pérez Cuentas</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle"></p>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+          <p class="about-copy" data-i18n="aboutP1"></p>
+          <p class="about-copy" data-i18n="aboutP2"></p>
+
+          <div class="hero-actions">
+            <a href="#experiences" class="btn btn-primary" data-i18n="ctaWork">Ver trayectoria y proyectos</a>
+            <a href="mailto:jpcuentas123@gmail.com" class="btn btn-secondary" data-i18n="ctaContact">Hablemos</a>
+          </div>
+
+          <div class="pillars" id="pillars-list"></div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" role="presentation"></div>
+
+    <!-- EXPERIENCES & PROJECTS -->
+    <section id="experiences" class="section">
+      <div class="container">
+        <h2 class="section-heading" data-i18n="expSectionTitle">Experiencias y proyectos</h2>
+
+        <div class="tabs" role="tablist" aria-label="Portfolio sections">
+          <button id="tab-experiences" class="tab-btn is-active" type="button" role="tab" aria-selected="true"
+            aria-controls="panel-experiences" data-i18n="tabExperiences">Experiencias</button>
+          <span class="tab-sep" aria-hidden="true">|</span>
+          <button id="tab-projects" class="tab-btn" type="button" role="tab" aria-selected="false"
+            aria-controls="panel-projects" data-i18n="tabProjects">Proyectos</button>
+        </div>
+
+        <div id="panel-experiences" class="tab-panel" role="tabpanel" aria-labelledby="tab-experiences">
+          <div id="experiences-list" class="exp-list"></div>
+        </div>
+
+        <div id="panel-projects" class="tab-panel" role="tabpanel" aria-labelledby="tab-projects" hidden>
+          <div id="projects-list" class="projects-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <section>
+        <p class="footer-title" data-i18n="footerSocial">Redes sociales</p>
+        <div class="footer-rule"></div>
+        <ul class="footer-list">
+          <li><a href="https://www.linkedin.com/in/jorge-perez-cuentas-a26917157/" target="_blank"
+              rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/jpcuentas123" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <p class="footer-title" data-i18n="footerContact">Contacto</p>
+        <div class="footer-rule"></div>
+        <ul class="footer-list">
+          <li><a href="mailto:jpcuentas123@gmail.com">jpcuentas123@gmail.com</a></li>
+          <li><a href="tel:+573239912702">+57 323 991 2702</a></li>
+        </ul>
+      </section>
+
+      <div class="footer-note">
+        <p style="margin: 0 0 0.25rem;" data-i18n="footerLocation">Colombia · Remote Worldwide</p>
+        <p style="margin: 0;">© 2026 Jorge Pérez Cuentas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
 </body>
-<script type="module" src="/src/main.tsx"></script>
 
 </html>

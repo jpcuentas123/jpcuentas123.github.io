@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 body {
-    padding: 0;
-    margin: 0;
+  background-image: url('/src/assets/img/Background1-min.png');
+}
+
+@media (max-width: 800px) {
+  body {
+    background-image: url('/src/assets/img/Background1-mb.jpg');
+  }
 }
