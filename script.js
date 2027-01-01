@@ -7,7 +7,7 @@ const DATA = {
     tabListAria: 'Secciones del portafolio',
     eyebrow: '0 → 1 · Sistemas IA · Ingeniería de Producto',
     heroSubtitle:
-      'Senior Forwarded deployed Engineer, fundador y constructor multidisciplinario de soluciones precisas, creativas y nativas en IA.',
+      'Senior Forward deployed Engineer, fundador y constructor multidisciplinario de soluciones precisas, creativas y nativas en IA.',
     aboutP1:
       'Más de 7 años de experiencia liderando de extremo a extremo productos web de alto impacto: desde plataformas e-commerce y software de mantenimiento industrial hasta SaaS e interfaces adaptativas impulsadas por LLMs.',
     aboutP2:
@@ -206,7 +206,7 @@ const DATA = {
     tabListAria: 'Portfolio sections',
     eyebrow: '0 → 1 · AI Systems · Product Engineering',
     heroSubtitle:
-      'Senior Forwarded deployed Engineer Engineer, founder, and multidisciplinary builder crafting precise, creative, AI-native solutions.',
+      'Senior Forward deployed Engineer Engineer, founder, and multidisciplinary builder crafting precise, creative, AI-native solutions.',
     aboutP1:
       '7+ years of experience leading high-impact web products end to end—from e-commerce platforms and industrial maintenance software to SaaS and adaptive LLM-powered interfaces.',
     aboutP2:
